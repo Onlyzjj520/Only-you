@@ -1,311 +1,569 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="班级图片展示 - 记录美好校园时光">
-    <meta name="keywords" content="班级,图片,相册,校园">
-    <title>班级图片展示 | 首页</title>
-    
-    <!-- AOS 动画库 CSS -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    
-    <!-- Animate.css 动画库 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
-    
-    <!-- 自定义样式 -->
-    <link rel="stylesheet" href="css/style.css">
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="img/logo.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>致你 - 从初见、相识到相知的心动历程</title>
+
+<!-- Animate.css -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+<!-- Custom Styles -->
+<link rel="stylesheet" href="css/style.css">
+
 </head>
 <body>
-    <!-- 导航栏 -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="logo">
-                <!-- 
-                    【重要】请替换为您的班级logo图片
-                    路径: img/logo.png
-                    建议尺寸: 200x200px 正方形
-                -->
-                <img src="img/logo.png" alt="班级Logo" onerror="this.style.display='none'">
-                <span>班级相册</span>
-            </a>
-            
-            <ul class="nav-links" id="navLinks">
-                <li><a href="index.html" class="active">首页</a></li>
-                <li><a href="about.html">关于</a></li>
-            </ul>
-            
-            <div class="menu-toggle" id="menuToggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
-    </nav>
 
-    <!-- 主要内容 -->
-    <main>
-        <!-- Hero 区域 -->
-        <section class="hero">
-            <div class="hero-content">
-                <h1 class="animate__animated animate__fadeInDown">
-                    📸 班级精彩瞬间
-                </h1>
-                <p class="animate__animated animate__fadeInUp animate__delay-1s">
-                    记录我们的美好时光，珍藏每一份回忆
-                </p>
-            </div>
-        </section>
+<!-- 星空背景 Canvas -->
+<canvas id="starsCanvas" class="stars-canvas"></canvas>
 
-        <!-- 图片画廊区域 -->
-        <section class="gallery-section">
-            <h2 class="section-title" data-aos="fade-up">精彩图集</h2>
-            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
-                点击下方图片查看更多精彩内容
-            </p>
+<!-- 场景过渡遮罩 -->
+<div id="transitionOverlay" class="scene-transition-overlay"></div>
 
-            <!-- 
-                ========================================
-                图片画廊网格
-                ========================================
-                
-                【如何添加新图片】
-                1. 复制一个 gallery-item div 块
-                2. 修改 img 标签的 src 属性为图床链接
-                3. 修改 data-src 属性（可选，用于懒加载）
-                4. 修改 overlay 中的标题和描述
-                
-                【图床推荐】
-                - 阿里云 OSS
-                - 腾讯云 COS
-                - 七牛云
-                - Imgur (国际)
-                - SM.MS (免费)
-                
-                【示例格式】
-                <div class="gallery-item" data-aos="fade-up" data-aos-delay="200">
-                    <img src="YOUR_IMAGE_URL_HERE" 
-                         alt="图片描述" 
-                         loading="lazy">
-                    <div class="gallery-overlay">
-                        <h3>图片标题</h3>
-                        <p>图片描述文字</p>
-                    </div>
-                </div>
-            -->
+<!-- 主场景容器 -->
+<div class="scene-container" id="sceneContainer">
 
-            <div class="gallery-grid">
-                <!-- 图片项目 1 -->
-                <div class="gallery-item" data-aos="fade-up" data-aos-delay="100">
-                    <!-- 
-                        【替换说明】将下方 src 替换为您的图床图片链接
-                        例如: https://example.com/photo1.jpg
-                    -->
-                    <img src="https://picsum.photos/800/600?random=1" 
-                         alt="班级活动照片1" 
-                         loading="lazy">
-                    <div class="gallery-overlay">
-                        <h3>春游活动</h3>
-                        <p>春暖花开，我们一起出游</p>
-                    </div>
-                </div>
+  <!-- ============ 序章：初见 ============ -->
+  <div class="scene active" id="scene-prologue">
+    <div class="glass-card text-center animate__animated animate__fadeIn">
+      <div class="title-chapter">序 章</div>
+      <h1 class="title-main">致 你</h1>
+      <p class="title-sub">从初见、相识到相知的心动历程</p>
 
-                <!-- 图片项目 2 -->
-                <div class="gallery-item" data-aos="fade-up" data-aos-delay="200">
-                    <img src="https://picsum.photos/800/600?random=2" 
-                         alt="班级活动照片2" 
-                         loading="lazy">
-                    <div class="gallery-overlay">
-                        <h3>运动会</h3>
-                        <p>挥洒汗水，拼搏进取</p>
-                    </div>
-                </div>
+      <div class="portrait-placeholder pulse-ring" style="margin: 32px auto 24px;">
+        🌸
+      </div>
 
-                <!-- 图片项目 3 -->
-                <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
-                    <img src="https://picsum.photos/800/600?random=3" 
-                         alt="班级活动照片3" 
-                         loading="lazy">
-                    <div class="gallery-overlay">
-                        <h3>课堂学习</h3>
-                        <p>认真听讲，积极思考</p>
-                    </div>
-                </div>
+      <div class="narrative" id="typingPrologue"></div>
 
-                <!-- 图片项目 4 -->
-                <div class="gallery-item" data-aos="fade-up" data-aos-delay="400">
-                    <img src="https://picsum.photos/800/600?random=4" 
-                         alt="班级活动照片4" 
-                         loading="lazy">
-                    <div class="gallery-overlay">
-                        <h3>文艺汇演</h3>
-                        <p>展示才艺，绽放光彩</p>
-                    </div>
-                </div>
+      <div class="progress-bar">
+        <div class="progress-bar-fill" id="prologueProgress" style="width: 0%;"></div>
+      </div>
 
-                <!-- 图片项目 5 -->
-                <div class="gallery-item" data-aos="fade-up" data-aos-delay="500">
-                    <img src="https://picsum.photos/800/600?random=5" 
-                         alt="班级活动照片5" 
-                         loading="lazy">
-                    <div class="gallery-overlay">
-                        <h3>毕业合影</h3>
-                        <p>青春不散场，我们永远在一起</p>
-                    </div>
-                </div>
+      <button class="btn btn-primary hidden" id="btnStart" onclick="transitionTo('scene-chapter1', startChapter1)">
+        ✦ 开始这段回忆 ✦
+      </button>
+    </div>
+  </div>
 
-                <!-- 图片项目 6 -->
-                <div class="gallery-item" data-aos="fade-up" data-aos-delay="600">
-                    <img src="https://picsum.photos/800/600?random=6" 
-                         alt="班级活动照片6" 
-                         loading="lazy">
-                    <div class="gallery-overlay">
-                        <h3>主题班会</h3>
-                        <p>交流思想，共同成长</p>
-                    </div>
-                </div>
+  <!-- ============ 第一章：初见 ============ -->
+  <div class="scene" id="scene-chapter1">
+    <div class="glass-card">
+      <div class="title-chapter">第一章</div>
+      <h2 class="title-main">那天的阳光很好</h2>
 
-                <!-- 
-                    【添加更多图片】
-                    在此处继续添加新的 gallery-item
-                    
-                    提示：data-aos-delay 的值可以设置为 100, 200, 300... 
-                    以实现交错的动画效果
-                -->
-            </div>
-        </section>
-    </main>
+      <div class="mood-indicator">
+        <span>好感度</span>
+        <span class="mood-heart" id="affection1_1">🤍</span>
+        <span class="mood-heart" id="affection1_2">🤍</span>
+        <span class="mood-heart" id="affection1_3">🤍</span>
+        <span class="mood-heart" id="affection1_4">🤍</span>
+        <span class="mood-heart" id="affection1_5">🤍</span>
+      </div>
 
-    <!-- 页脚 -->
-    <footer class="footer">
-        <div class="footer-content">
-            <p>&copy; 2026 班级相册. 保留所有权利.</p>
-            <p>用 ❤️ 记录美好时光</p>
-            <ul class="footer-links">
-                <li><a href="index.html">首页</a></li>
-                <li><a href="about.html">关于我们</a></li>
-            </ul>
-        </div>
-    </footer>
+      <div class="narrative" id="typingChapter1"></div>
 
-    <!-- AOS 动画库 JS -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    
-    <!-- 自定义 JavaScript -->
-    <script>
-        // 初始化 AOS 动画
-        AOS.init({
-            duration: 800,           // 动画持续时间（毫秒）
-            easing: 'ease-in-out',   // 动画缓动函数
-            once: true,              // 动画只执行一次
-            offset: 100,             // 触发动画的偏移量
-            disable: false           // 不禁用动画（在移动设备上也可用）
-        });
+      <div class="progress-bar">
+        <div class="progress-bar-fill" id="ch1Progress" style="width: 0%;"></div>
+      </div>
+    </div>
 
-        // 移动端菜单切换
-        const menuToggle = document.getElementById('menuToggle');
-        const navLinks = document.getElementById('navLinks');
+    <!-- 分支选项（打字完成后显示） -->
+    <div id="choices-chapter1" class="hidden" style="margin-top: 16px;">
+      <button class="btn btn-choice animate__animated animate__fadeInLeft" onclick="handleChoice('ch1', 'A')">
+        <span class="choice-icon">🌻</span> "同学，你也是新生吗？" —— 自然地搭话
+      </button>
+      <button class="btn btn-choice animate__animated animate__fadeInRight" style="animation-delay: 0.1s;" onclick="handleChoice('ch1', 'B')">
+        <span class="choice-icon">📖</span> 默默记住她的样子，在图书馆悄悄坐近一点
+      </button>
+      <button class="btn btn-choice animate__animated animate__fadeInLeft" style="animation-delay: 0.2s;" onclick="handleChoice('ch1', 'C')">
+        <span class="choice-icon">💐</span> 去学校花店买一束小雏菊送给她
+      </button>
+    </div>
+  </div>
 
-        menuToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-            
-            // 添加汉堡菜单动画
-            const spans = menuToggle.querySelectorAll('span');
-            if (navLinks.classList.contains('active')) {
-                spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
-                spans[1].style.opacity = '0';
-                spans[2].style.transform = 'rotate(-45deg) translate(7px, -6px)';
-            } else {
-                spans[0].style.transform = 'none';
-                spans[1].style.opacity = '1';
-                spans[2].style.transform = 'none';
-            }
-        });
+  <!-- ============ 第二章：相识 ============ -->
+  <div class="scene" id="scene-chapter2">
+    <div class="glass-card">
+      <div class="title-chapter">第二章</div>
+      <h2 class="title-main">秘密与伤痕</h2>
 
-        // 点击导航链接后关闭菜单
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-                const spans = menuToggle.querySelectorAll('span');
-                spans[0].style.transform = 'none';
-                spans[1].style.opacity = '1';
-                spans[2].style.transform = 'none';
-            });
-        });
+      <div class="mood-indicator">
+        <span>好感度</span>
+        <span class="mood-heart" id="affection2_1">🤍</span>
+        <span class="mood-heart" id="affection2_2">🤍</span>
+        <span class="mood-heart" id="affection2_3">🤍</span>
+        <span class="mood-heart" id="affection2_4">🤍</span>
+        <span class="mood-heart" id="affection2_5">🤍</span>
+      </div>
 
-        // 图片点击放大功能（简单实现）
-        document.querySelectorAll('.gallery-item img').forEach(img => {
-            img.addEventListener('click', function() {
-                // 创建模态框
-                const modal = document.createElement('div');
-                modal.style.cssText = `
-                    position: fixed;
-                    top: 0;
-                    left: 0;
-                    width: 100%;
-                    height: 100%;
-                    background: rgba(0, 0, 0, 0.9);
-                    display: flex;
-                    justify-content: center;
-                    align-items: center;
-                    z-index: 10000;
-                    cursor: pointer;
-                    animation: fadeIn 0.3s ease;
-                `;
-                
-                const modalImg = document.createElement('img');
-                modalImg.src = this.src;
-                modalImg.alt = this.alt;
-                modalImg.style.cssText = `
-                    max-width: 90%;
-                    max-height: 90%;
-                    object-fit: contain;
-                    border-radius: 8px;
-                    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-                `;
-                
-                modal.appendChild(modalImg);
-                document.body.appendChild(modal);
-                
-                // 点击关闭
-                modal.addEventListener('click', () => {
-                    modal.style.animation = 'fadeOut 0.3s ease';
-                    setTimeout(() => modal.remove(), 300);
-                });
-            });
-        });
+      <div class="narrative" id="typingChapter2"></div>
 
-        // 添加淡入淡出动画样式
-        const style = document.createElement('style');
-        style.textContent = `
-            @keyframes fadeIn {
-                from { opacity: 0; }
-                to { opacity: 1; }
-            }
-            @keyframes fadeOut {
-                from { opacity: 1; }
-                to { opacity: 0; }
-            }
-        `;
-        document.head.appendChild(style);
+      <div class="progress-bar">
+        <div class="progress-bar-fill" id="ch2Progress" style="width: 0%;"></div>
+      </div>
+    </div>
 
-        // 滚动时导航栏效果
-        let lastScroll = 0;
-        window.addEventListener('scroll', () => {
-            const navbar = document.querySelector('.navbar');
-            const currentScroll = window.pageYOffset;
-            
-            if (currentScroll > 100) {
-                navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.3)';
-            } else {
-                navbar.style.boxShadow = '0 4px 16px rgba(0, 0, 0, 0.15)';
-            }
-            
-            lastScroll = currentScroll;
-        });
-    </script>
+    <div id="choices-chapter2" class="hidden" style="margin-top: 16px;">
+      <button class="btn btn-choice animate__animated animate__fadeInLeft" onclick="handleChoice('ch2', 'A')">
+        <span class="choice-icon">🫂</span> "不管你经历过什么，现在的你值得被好好对待"
+      </button>
+      <button class="btn btn-choice animate__animated animate__fadeInRight" style="animation-delay: 0.1s;" onclick="handleChoice('ch2', 'B')">
+        <span class="choice-icon">🎵</span> 什么都不说，只是陪她坐在天台听歌
+      </button>
+      <button class="btn btn-choice animate__animated animate__fadeInLeft" style="animation-delay: 0.2s;" onclick="handleChoice('ch2', 'C')">
+        <span class="choice-icon">🌧️</span> "那个混蛋不值得。我可以陪你走出来的。"
+      </button>
+    </div>
+  </div>
+
+  <!-- ============ 第三章：相知 ============ -->
+  <div class="scene" id="scene-chapter3">
+    <div class="glass-card">
+      <div class="title-chapter">第三章</div>
+      <h2 class="title-main">烟花与星光</h2>
+
+      <div class="mood-indicator">
+        <span>好感度</span>
+        <span class="mood-heart" id="affection3_1">🤍</span>
+        <span class="mood-heart" id="affection3_2">🤍</span>
+        <span class="mood-heart" id="affection3_3">🤍</span>
+        <span class="mood-heart" id="affection3_4">🤍</span>
+        <span class="mood-heart" id="affection3_5">🤍</span>
+      </div>
+
+      <div class="narrative" id="typingChapter3"></div>
+
+      <div class="progress-bar">
+        <div class="progress-bar-fill" id="ch3Progress" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <div id="choices-chapter3" class="hidden" style="margin-top: 16px;">
+      <button class="btn btn-choice animate__animated animate__fadeInLeft" onclick="handleChoice('ch3', 'A')">
+        <span class="choice-icon">💌</span> 在烟花最灿烂的时刻，握住她的手
+      </button>
+      <button class="btn btn-choice animate__animated animate__fadeInRight" style="animation-delay: 0.1s;" onclick="handleChoice('ch3', 'B')">
+        <span class="choice-icon">✨</span> "等毕业了，我们一起去看更大的世界吧"
+      </button>
+      <button class="btn btn-choice animate__animated animate__fadeInLeft" style="animation-delay: 0.2s;" onclick="handleChoice('ch3', 'C')">
+        <span class="choice-icon">🎆</span> 在烟花下对她表白："我喜欢你，从第一天起。"
+      </button>
+    </div>
+  </div>
+
+  <!-- ============ 结局场景 ============ -->
+  <div class="scene" id="scene-ending">
+    <div class="glass-card ending-card" id="endingContent">
+    </div>
+    <div class="text-center mt-20">
+      <button class="btn btn-ghost" onclick="restartStory()">🔄 重新开始</button>
+      <a href="about.html" style="margin-left: 12px;" class="btn btn-ghost">📖 查看角色介绍</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<script>
+// ==================== 全局状态 ====================
+let affection = 0;          // 好感度 0-5
+let currentChapter = 0;    // 当前章节
+let choiceHistory = [];    // 选择历史
+
+// 各选项对好感度的影响
+const choiceAffectionMap = {
+  ch1: { A: 2, B: 1, C: 2 },
+  ch2: { A: 2, B: 1, C: 2 },
+  ch3: { A: 1, B: 2, C: 3 }
+};
+
+// ==================== 星空背景 ====================
+(function initStars() {
+  const canvas = document.getElementById('starsCanvas');
+  const ctx = canvas.getContext('2d');
+  let stars = [];
+  let w, h;
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+
+  function createStars(count = 150) {
+    stars = [];
+    for (let i = 0; i < count; i++) {
+      stars.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.8 + 0.3,
+        alpha: Math.random() * 0.7 + 0.3,
+        twinkleSpeed: Math.random() * 0.02 + 0.005,
+        twinkleOffset: Math.random() * Math.PI * 2
+      });
+    }
+  }
+
+  function draw(timestamp) {
+    ctx.clearRect(0, 0, w, h);
+    stars.forEach(s => {
+      const flicker = Math.sin(timestamp * s.twinkleSpeed + s.twinkleOffset) * 0.3 + 0.7;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 220, 240, ${s.alpha * flicker})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+
+  resize();
+  createStars();
+  requestAnimationFrame(draw);
+  window.addEventListener('resize', () => { resize(); createStars(); });
+})();
+
+// ==================== 打字机效果 ====================
+function typeText(elementId, text, speed = 55, onComplete = null, progressBarId = null) {
+  const el = document.getElementById(elementId);
+  if (!el) return;
+
+  el.classList.add('typing-text');
+  el.textContent = '';
+  let index = 0;
+  const totalLen = text.length;
+
+  function tick() {
+    if (index < text.length) {
+      el.textContent += text.charAt(index);
+      index++;
+
+      // 更新进度条
+      if (progressBarId) {
+        const pb = document.getElementById(progressBarId);
+        if (pb) pb.style.width = (index / totalLen * 100) + '%';
+      }
+
+      // 标点处稍作停顿
+      const char = text.charAt(index - 1);
+      let delay = speed;
+      if ('，。！？；：、…—'.includes(char)) delay = speed * 2.5;
+      else if ('\n'.includes(char)) delay = speed * 3;
+
+      setTimeout(tick, delay);
+    } else {
+      el.classList.remove('typing-text');
+      if (onComplete) onComplete();
+    }
+  }
+
+  tick();
+}
+
+// ==================== 场景过渡 ====================
+function transitionTo(targetSceneId, callback = null) {
+  const overlay = document.getElementById('transitionOverlay');
+
+  // GSAP 过渡动画
+  gsap.to(overlay, {
+    opacity: 1,
+    duration: 0.4,
+    ease: 'power2.in',
+    onComplete: () => {
+      // 隐藏所有场景
+      document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+
+      // 显示目标场景
+      const target = document.getElementById(targetSceneId);
+      if (target) {
+        target.classList.add('active');
+        // 滚动到顶部
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+
+      // 淡出遮罩
+      gsap.to(overlay, {
+        opacity: 0,
+        duration: 0.5,
+        delay: 0.15,
+        ease: 'power2.out',
+        onComplete: () => {
+          if (callback) callback();
+        }
+      });
+    }
+  });
+}
+
+// ==================== 好感度更新 ====================
+function updateAffectionUI(chapterNum) {
+  for (let i = 1; i <= 5; i++) {
+    const heartEl = document.getElementById(`affection${chapterNum}_${i}`);
+    if (!heartEl) continue;
+    if (i <= affection) {
+      heartEl.textContent = '❤️';
+      gsap.fromTo(heartEl, { scale: 0.5 }, { scale: 1.3, duration: 0.3, ease: 'back.out(2)' });
+    } else {
+      heartEl.textContent = '🤍';
+    }
+  }
+}
+
+// ==================== 选择处理 ====================
+function handleChoice(chapterId, choice) {
+  choiceHistory.push({ chapter: chapterId, choice: choice });
+
+  // 增加好感度
+  const points = choiceAffectionMap[chapterId]?.[choice] || 1;
+  affection = Math.min(5, affection + points);
+
+  // 隐藏当前章节的选项
+  const choicesDiv = document.getElementById(`choices-${chapterId}`);
+  if (choicesDiv) choicesDiv.classList.add('hidden');
+
+  // 根据章节跳转
+  let nextScene, chapterNum;
+  switch(chapterId) {
+    case 'ch1':
+      nextScene = 'scene-chapter2';
+      chapterNum = 2;
+      currentChapter = 2;
+      // 第一章做完选择后，更新好感度
+      updateAffectionUI(1);
+      break;
+    case 'ch2':
+      nextScene = 'scene-chapter3';
+      chapterNum = 3;
+      currentChapter = 3;
+      updateAffectionUI(2);
+      break;
+    case 'ch3':
+      nextScene = 'scene-ending';
+      chapterNum = 3;
+      currentChapter = 4;
+      updateAffectionUI(3);
+      break;
+  }
+
+  if (chapterId === 'ch3') {
+    // 直接进入结局
+    transitionTo('scene-ending', showEnding);
+  } else {
+    transitionTo(nextScene, () => {
+      // 更新好感度 UI
+      if (chapterNum === 2) {
+        updateAffectionUI(2);
+        startChapter2();
+      } else if (chapterNum === 3) {
+        updateAffectionUI(3);
+        startChapter3();
+      }
+    });
+  }
+}
+
+// ==================== 结局逻辑 ====================
+function showEnding() {
+  const endingDiv = document.getElementById('endingContent');
+  if (!endingDiv) return;
+
+  let endingIcon, endingTitle, endingDesc;
+
+  if (affection >= 5) {
+    // 完美结局
+    endingIcon = '💖';
+    endingTitle = '真结局 · 双向奔赴';
+    endingDesc = `
+      烟花在夜空中绽放的瞬间，你终于说出了那句藏在心底的话。<br><br>
+      <em>"我喜欢你，从第一天在教室门口见到你的时候。"</em><br><br>
+      她的眼眶湿润了。不是因为悲伤，而是因为——<br>
+      这是她第一次相信，自己真的值得被爱。<br><br>
+      她握住你的手，轻声说：<br>
+      <em>"谢谢你，没有放弃我。"</em><br><br>
+      从那天起，你们一起走过了很多个春夏秋冬。<br>
+      她的笑容，终于回到了初见时那样明亮。`;
+  } else if (affection >= 3) {
+    // 好结局
+    endingIcon = '🌸';
+    endingTitle = '好结局 · 温暖的陪伴';
+    endingDesc = `
+      你没有急于表白，而是选择静静地陪在她身边。<br><br>
+      日复一日，她开始慢慢打开心扉。<br>
+      虽然她还没有完全走出阴影，但你的陪伴让她知道——<br>
+      这个世界上，还有人愿意无条件地对她好。<br><br>
+      故事的最后一页还没有写完，<br>
+      但你们的故事，正在向好的方向发展。`;
+  } else {
+    // 普通结局
+    endingIcon = '🍃';
+    endingTitle = '普通结局 · 未完待续';
+    endingDesc = `
+      有些话没有说出口，有些心意还藏在心底。<br><br>
+      但这段相遇本身，已经足够珍贵。<br>
+      也许有一天，当你鼓起勇气，<br>
+      你们的故事还会有新的篇章。<br><br>
+      <em>毕竟，青春就是一场未完待续的诗。</em>`;
+  }
+
+  endingDiv.innerHTML = `
+    <div class="ending-icon animate__animated animate__heartBeat">${endingIcon}</div>
+    <h2 class="ending-title animate__animated animate__fadeInUp">${endingTitle}</h2>
+    <p class="ending-desc animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">${endingDesc}</p>
+    <div class="mt-20">
+      <span style="color: var(--accent-soft); font-size: 0.9rem;">
+        最终好感度：${'❤️'.repeat(affection)}${'🤍'.repeat(5 - affection)}
+      </span>
+    </div>
+  `;
+
+  // 触发花瓣粒子效果
+  spawnParticles();
+}
+
+// ==================== 花瓣粒子效果 ====================
+function spawnParticles() {
+  const container = document.getElementById('sceneContainer');
+  for (let i = 0; i < 30; i++) {
+    setTimeout(() => {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.top = (60 + Math.random() * 40) + '%';
+      particle.style.width = (3 + Math.random() * 6) + 'px';
+      particle.style.height = particle.style.width;
+      particle.style.background = ['#ff6b9d', '#ff8ab3', '#f0c060', '#ffb3cc'][Math.floor(Math.random() * 4)];
+      particle.style.animationDuration = (2 + Math.random() * 3) + 's';
+      container.appendChild(particle);
+
+      setTimeout(() => particle.remove(), 3500);
+    }, i * 80);
+  }
+}
+
+// ==================== 重新开始 ====================
+function restartStory() {
+  affection = 0;
+  choiceHistory = [];
+  currentChapter = 0;
+
+  // 重置所有好感度心形
+  for (let ch = 1; ch <= 3; ch++) {
+    for (let i = 1; i <= 5; i++) {
+      const el = document.getElementById(`affection${ch}_${i}`);
+      if (el) {
+        el.textContent = '🤍';
+        gsap.set(el, { scale: 1 });
+      }
+    }
+  }
+
+  transitionTo('scene-prologue', startPrologue);
+}
+
+// ==================== 各章节剧情 ====================
+function startPrologue() {
+  const text = `那是一个九月的清晨，阳光穿过银杏叶的缝隙，在石板路上洒下斑驳的光影。
+
+我拖着行李箱，穿过陌生的校园，在熙熙攘攘的新生人群里——
+
+看到了她。
+
+她穿着一件浅蓝色的连衣裙，长发被微风吹起。她抱着一摞书，低着头走路，像是怕惊扰了这个世界的安静。
+
+那一刻，我的心跳漏了一拍。
+
+我知道，这个故事，从这一刻开始了。`;
+
+  typeText('typingPrologue', text, 50, () => {
+    document.getElementById('prologueProgress').style.width = '100%';
+    document.getElementById('btnStart').classList.remove('hidden');
+    document.getElementById('btnStart').classList.add('animate__animated', 'animate__fadeInUp');
+
+    // 按钮心跳动画
+    gsap.fromTo('#btnStart', { scale: 1 }, { scale: 1.05, duration: 0.8, yoyo: true, repeat: -1, ease: 'power1.inOut' });
+  }, 'prologueProgress');
+}
+
+function startChapter1() {
+  const text = `"同学，你的学生卡掉了。"
+
+我捡起地上的卡片递给她。她抬起头，一双清澈的眼睛里闪过一丝惊讶，然后露出了一个浅浅的笑容。
+
+"谢谢你。"她的声音很轻，像风铃在微风中轻轻碰撞。
+
+后来我才知道，她叫苏晚晴。
+
+她是中文系的新生，喜欢在图书馆靠窗的位置看书，最爱的作家是村上春树，最喜欢的颜色是淡紫色。
+
+我们渐渐熟络起来。一起上课，一起在食堂吃饭，一起在操场上散步。
+
+那段日子，是我记忆里最温柔的时光。
+
+可是，我总觉得她的笑容背后，藏着一些我看不懂的东西。`;
+
+  typeText('typingChapter1', text, 45, () => {
+    document.getElementById('ch1Progress').style.width = '100%';
+    document.getElementById('choices-chapter1').classList.remove('hidden');
+  }, 'ch1Progress');
+}
+
+function startChapter2() {
+  const text = `那天傍晚，我在天台找到了她。
+
+她坐在栏杆边，望着远方的夕阳，眼眶红红的。
+
+"你怎么了？"我坐到她身边。
+
+她沉默了很久，终于开口——
+
+"我以前……不是这样的。"
+
+她告诉我，高二那年，她喜欢上了一个学长。他阳光、帅气，对她也很好——至少一开始是这样。
+
+但后来一切都变了。他开始冷暴力，和别的女生暧昧，最后在毕业那天，当着所有人的面说"只是玩玩而已"。
+
+从那以后，她不再相信任何人。她开始去酒吧，开始和一些不好的人混在一起。她的成绩一落千丈，差点没能考上大学。
+
+"你知道吗，"她苦笑着说，"有时候我觉得，自己已经坏掉了。"`;
+
+  typeText('typingChapter2', text, 45, () => {
+    document.getElementById('ch2Progress').style.width = '100%';
+    document.getElementById('choices-chapter2').classList.remove('hidden');
+  }, 'ch2Progress');
+}
+
+function startChapter3() {
+  const text = `夏末的校园祭，天空被烟花点亮。
+
+她站在我身边，仰着头看着夜空中的流光溢彩。烟花的颜色映在她的脸上，让她看起来像一幅画。
+
+这半年来，她变了很多。她不再去酒吧，开始认真学习，重新拿起了她喜欢的书。
+
+"你知道吗，"她突然转过头看着我，眼里有星星在闪烁，"遇见你之后，我开始觉得，也许这个世界没有那么糟糕。"
+
+我的心跳开始加速。
+
+烟花在头顶炸开，整个天空亮如白昼。
+
+这一刻，我突然觉得，有些话如果再不说，可能就再也没有勇气了。`;
+
+  typeText('typingChapter3', text, 45, () => {
+    document.getElementById('ch3Progress').style.width = '100%';
+    document.getElementById('choices-chapter3').classList.remove('hidden');
+  }, 'ch3Progress');
+}
+
+// ==================== 初始化 ====================
+window.addEventListener('DOMContentLoaded', () => {
+  // 启动序章打字效果
+  startPrologue();
+
+  // 页面加载的 GSAP 入场动画
+  gsap.fromTo('.title-main', { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out' });
+  gsap.fromTo('.title-sub', { opacity: 0 }, { opacity: 1, duration: 1, delay: 0.3, ease: 'power2.out' });
+  gsap.fromTo('.portrait-placeholder', { scale: 0 }, { scale: 1, duration: 0.8, delay: 0.5, ease: 'back.out(2)' });
+});
+</script>
+
 </body>
 </html>

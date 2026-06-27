@@ -1,0 +1,6 @@
+# Netlify / Cloudflare Pages 重定向规则
+# 静态文件直接服务，其余回退到 index.html
+/about.html  /about.html  200
+/css/*       /css/:splat  200
+/img/*       /img/:splat  200
+/*           /index.html  200

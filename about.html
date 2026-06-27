@@ -1,271 +1,217 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="关于我们 - 班级介绍与信息">
-    <meta name="keywords" content="班级,介绍,关于">
-    <title>关于我们 | 班级相册</title>
-    
-    <!-- AOS 动画库 CSS -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    
-    <!-- Animate.css 动画库 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
-    
-    <!-- 自定义样式 -->
-    <link rel="stylesheet" href="css/style.css">
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="img/logo.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>角色与结局 - 致你</title>
+
+<!-- Animate.css -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+<link rel="stylesheet" href="css/style.css">
+
 </head>
 <body>
-    <!-- 导航栏 -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="logo">
-                <!-- 
-                    【重要】请替换为您的班级logo图片
-                    路径: img/logo.png
-                    建议尺寸: 200x200px 正方形
-                -->
-                <img src="img/logo.png" alt="班级Logo" onerror="this.style.display='none'">
-                <span>班级相册</span>
-            </a>
-            
-            <ul class="nav-links" id="navLinks">
-                <li><a href="index.html">首页</a></li>
-                <li><a href="about.html" class="active">关于</a></li>
-            </ul>
-            
-            <div class="menu-toggle" id="menuToggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+
+<!-- 星空背景 Canvas -->
+<canvas id="starsCanvas" class="stars-canvas"></canvas>
+
+<div class="scene-container">
+
+  <!-- 导航 -->
+  <nav class="nav-bar animate__animated animate__fadeInDown">
+    <a href="index.html">序 章</a>
+    <a href="about.html" class="active">角色 · 结局</a>
+  </nav>
+
+  <!-- 页头 -->
+  <div class="about-hero animate__animated animate__fadeIn">
+    <h1>角色与结局</h1>
+    <p>每一次选择，都在书写不同的未来</p>
+  </div>
+
+  <!-- ============ 角色介绍 ============ -->
+  <div class="glass-card animate__animated animate__fadeInUp" style="margin-bottom: 40px;">
+    <h2 style="text-align:center; color: var(--accent-glow); margin-bottom: 32px;">✦ 角色介绍 ✦</h2>
+
+    <div class="character-grid">
+      <!-- 玩家角色 -->
+      <div class="character-card">
+        <div class="portrait-placeholder pulse-ring">☀️</div>
+        <h3>你（玩家）</h3>
+        <span class="role-tag">第一人称 · 男主角</span>
+        <p>
+          一个大一新生，善良而坚定。<br>
+          在那个九月的早晨遇见了她，<br>
+          从此故事不再平凡。<br>
+          你的每一个选择，<br>
+          都将影响她的命运。
+        </p>
+      </div>
+
+      <!-- 女主角 -->
+      <div class="character-card">
+        <div class="portrait-placeholder heartbeat">🌸</div>
+        <h3>苏晚晴</h3>
+        <span class="role-tag">女主角 · 中文系</span>
+        <p>
+          温柔可爱，笑起来像春天。<br>
+          喜欢村上春树和淡紫色。<br>
+          高中时遭遇初恋背叛，<br>
+          一度迷失自我。<br>
+          内心深处，仍然渴望被爱。
+        </p>
+      </div>
+
+      <!-- 配角：前男友 -->
+      <div class="character-card">
+        <div class="portrait-placeholder" style="background: linear-gradient(135deg, #666, #444);">🌑</div>
+        <h3>江辰</h3>
+        <span class="role-tag">前男友 · 已毕业</span>
+        <p>
+          晚晴高中时的初恋对象。<br>
+          外表阳光，内心冷漠。<br>
+          在毕业那天公开羞辱晚晴，<br>
+          是她所有伤痛的源头。<br>
+          从未在故事中正面出现。
+        </p>
+      </div>
+
+      <!-- 配角：好友 -->
+      <div class="character-card">
+        <div class="portrait-placeholder" style="background: linear-gradient(135deg, var(--heal), #20b070);">🍀</div>
+        <h3>林小满</h3>
+        <span class="role-tag">闺蜜 · 室友</span>
+        <p>
+          晚晴的大学室友兼好友。<br>
+          性格开朗活泼，<br>
+          总是在晚晴低落时陪伴左右。<br>
+          是你了解晚晴的重要窗口。
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 结局一览 ============ -->
+  <div class="glass-card animate__animated animate__fadeInUp" style="animation-delay: 0.3s;">
+    <h2 style="text-align:center; color: var(--accent-glow); margin-bottom: 32px;">✦ 结局一览 ✦</h2>
+
+    <div class="ending-list">
+      <div class="ending-item">
+        <div class="ending-badge">💖</div>
+        <div>
+          <h4>真结局 · 双向奔赴</h4>
+          <p>达成条件：好感度达到 5（满分）</p>
+          <p style="margin-top: 6px; color: var(--text-dim);">
+            在烟花下勇敢表白，她终于相信自己值得被爱。<br>
+            你们携手走过漫长岁月，她的笑容重归明媚。<br>
+            —— 这是最圆满的结局，需要三次关键选择全部正确。
+          </p>
         </div>
-    </nav>
+      </div>
 
-    <!-- 主要内容 -->
-    <main>
-        <!-- About Hero 区域 -->
-        <section class="about-hero">
-            <div class="hero-content">
-                <h1 class="animate__animated animate__fadeInDown">
-                    👋 关于我们
-                </h1>
-                <p class="animate__animated animate__fadeInUp animate__delay-1s">
-                    了解我们的班级故事与文化
-                </p>
-            </div>
-        </section>
-
-        <!-- 关于内容区域 -->
-        <div class="about-content">
-            <!-- 班级简介 -->
-            <section class="about-section" data-aos="fade-right" data-aos-delay="100">
-                <h2>班级简介</h2>
-                <p>
-                    我们是一个充满活力与梦想的集体，每一位成员都怀揣着对知识的渴望和对未来的憧憬。
-                    在这里，我们共同学习、共同成长，创造属于我们的精彩回忆。
-                </p>
-                <p>
-                    班级秉承"团结、进取、创新、卓越"的理念，致力于营造积极向上、互帮互助的学习氛围。
-                    我们相信，通过每个人的努力，我们一定能够实现自己的梦想。
-                </p>
-            </section>
-
-            <!-- 班级信息 -->
-            <section class="about-section" data-aos="fade-left" data-aos-delay="200">
-                <h2>班级信息</h2>
-                <ul class="info-list">
-                    <!-- 
-                        【修改说明】请根据实际情况修改以下班级信息
-                    -->
-                    <li>
-                        <strong>班级名称：</strong>
-                        <span>2024级计算机科学与技术1班</span>
-                    </li>
-                    <li>
-                        <strong>所属学院：</strong>
-                        <span>信息科学与工程学院</span>
-                    </li>
-                    <li>
-                        <strong>入学年份：</strong>
-                        <span>2024年</span>
-                    </li>
-                    <li>
-                        <strong>班级人数：</strong>
-                        <span>45人</span>
-                    </li>
-                    <li>
-                        <strong>班主任：</strong>
-                        <span>张老师</span>
-                    </li>
-                    <li>
-                        <strong>辅导员：</strong>
-                        <span>李老师</span>
-                    </li>
-                    <li>
-                        <strong>班长：</strong>
-                        <span>王同学</span>
-                    </li>
-                    <li>
-                        <strong>联系方式：</strong>
-                        <span>class@example.com</span>
-                    </li>
-                </ul>
-            </section>
-
-            <!-- 班级文化 -->
-            <section class="about-section" data-aos="fade-right" data-aos-delay="300">
-                <h2>班级文化</h2>
-                <p>
-                    <strong>班训：</strong>厚德博学，求实创新
-                </p>
-                <p>
-                    <strong>班级口号：</strong>青春无畏，逐梦扬威
-                </p>
-                <p>
-                    我们注重培养团队合作精神，鼓励同学们积极参与各类学术竞赛和社会实践活动。
-                    在课余时间，我们会组织丰富多彩的文体活动，增进同学之间的友谊，营造温馨和谐的班级氛围。
-                </p>
-                <p>
-                    我们相信，一个优秀的班集体不仅要有优异的学业成绩，更要有良好的品德修养和全面的综合素质。
-                    因此，我们倡导德智体美劳全面发展，努力成为新时代的优秀大学生。
-                </p>
-            </section>
-
-            <!-- 班级荣誉 -->
-            <section class="about-section" data-aos="fade-left" data-aos-delay="400">
-                <h2>班级荣誉</h2>
-                <p>
-                    在过去的日子里，我们班取得了许多令人骄傲的成绩：
-                </p>
-                <ul class="info-list">
-                    <!-- 
-                        【修改说明】请根据实际获奖情况修改以下内容
-                        如需添加更多奖项，复制一个 li 元素即可
-                    -->
-                    <li>
-                        <strong>🏆 2024年：</strong>
-                        <span>校级优秀班集体</span>
-                    </li>
-                    <li>
-                        <strong>🏆 2024年：</strong>
-                        <span>运动会团体总分第二名</span>
-                    </li>
-                    <li>
-                        <strong>🏆 2025年：</strong>
-                        <span>学风建设示范班级</span>
-                    </li>
-                    <li>
-                        <strong>🏆 2025年：</strong>
-                        <span>志愿服务先进集体</span>
-                    </li>
-                    <li>
-                        <strong>🏆 2025年：</strong>
-                        <span>科技创新大赛优秀组织奖</span>
-                    </li>
-                </ul>
-            </section>
-
-            <!-- 未来展望 -->
-            <section class="about-section" data-aos="fade-right" data-aos-delay="500">
-                <h2>未来展望</h2>
-                <p>
-                    展望未来，我们将继续秉持初心，砥砺前行。在接下来的学习生活中，我们希望：
-                </p>
-                <p>
-                    📚 <strong>学业方面：</strong>保持优良学风，互帮互助，共同进步，争取在各类学科竞赛中取得更好成绩。
-                </p>
-                <p>
-                    🤝 <strong>团队建设：</strong>增强班级凝聚力，组织更多有意义的集体活动，让每位同学都能感受到家的温暖。
-                </p>
-                <p>
-                    🌟 <strong>个人发展：</strong>鼓励每位同学发掘自己的潜能，在学术、艺术、体育等多个领域展现自我。
-                </p>
-                <p>
-                    💪 <strong>社会责任：</strong>积极参与志愿服务和社会实践，用实际行动回馈社会，展现当代大学生的责任与担当。
-                </p>
-                <p style="margin-top: 1.5rem; font-style: italic; color: var(--primary-color);">
-                    "让我们携手并进，共创美好明天！"
-                </p>
-            </section>
+      <div class="ending-item">
+        <div class="ending-badge">🌸</div>
+        <div>
+          <h4>好结局 · 温暖的陪伴</h4>
+          <p>达成条件：好感度 3-4</p>
+          <p style="margin-top: 6px; color: var(--text-dim);">
+            你选择了默默陪伴而非急于表白。<br>
+            她正在慢慢走出阴影，而你是她最重要的依靠。<br>
+            —— 故事还没有结束，一切都在向好的方向发展。
+          </p>
         </div>
-    </main>
+      </div>
 
-    <!-- 页脚 -->
-    <footer class="footer">
-        <div class="footer-content">
-            <p>&copy; 2026 班级相册. 保留所有权利.</p>
-            <p>用 ❤️ 记录美好时光</p>
-            <ul class="footer-links">
-                <li><a href="index.html">首页</a></li>
-                <li><a href="about.html">关于我们</a></li>
-            </ul>
+      <div class="ending-item">
+        <div class="ending-badge">🍃</div>
+        <div>
+          <h4>普通结局 · 未完待续</h4>
+          <p>达成条件：好感度 1-2</p>
+          <p style="margin-top: 6px; color: var(--text-dim);">
+            有些话没有说出口，有些心意还藏在心底。<br>
+            但相遇本身已经足够珍贵。<br>
+            —— 也许有一天，鼓起勇气，故事会有新的篇章。
+          </p>
         </div>
-    </footer>
+      </div>
+    </div>
 
-    <!-- AOS 动画库 JS -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    
-    <!-- 自定义 JavaScript -->
-    <script>
-        // 初始化 AOS 动画
-        AOS.init({
-            duration: 800,           // 动画持续时间（毫秒）
-            easing: 'ease-in-out',   // 动画缓动函数
-            once: true,              // 动画只执行一次
-            offset: 100,             // 触发动画的偏移量
-            disable: false           // 不禁用动画（在移动设备上也可用）
-        });
+    <!-- 好感度计算说明 -->
+    <div style="margin-top: 32px; padding: 20px; background: rgba(255,107,157,0.05); border-radius: 12px;">
+      <h4 style="color: var(--accent-soft); margin-bottom: 12px;">📊 好感度机制</h4>
+      <p style="color: var(--text-dim); font-size: 0.9rem; line-height: 1.8;">
+        好感度初始为 0，上限为 5。<br>
+        每一章的选择会影响好感度：
+      </p>
+      <ul style="color: var(--text-dim); font-size: 0.85rem; line-height: 2; margin-top: 8px; padding-left: 20px;">
+        <li><strong>第一章：</strong>主动搭话 +2 / 默默关注 +1 / 送花 +2</li>
+        <li><strong>第二章：</strong>温柔安慰 +2 / 安静陪伴 +1 / 坚定支持 +2</li>
+        <li><strong>第三章：</strong>握住她的手 +1 / 许下约定 +2 / 勇敢表白 +3</li>
+      </ul>
+    </div>
+  </div>
 
-        // 移动端菜单切换
-        const menuToggle = document.getElementById('menuToggle');
-        const navLinks = document.getElementById('navLinks');
+  <!-- 返回按钮 -->
+  <div class="text-center mt-20 mb-20">
+    <a href="index.html" class="btn btn-primary">✦ 回到序章 ✦</a>
+  </div>
 
-        menuToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-            
-            // 添加汉堡菜单动画
-            const spans = menuToggle.querySelectorAll('span');
-            if (navLinks.classList.contains('active')) {
-                spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
-                spans[1].style.opacity = '0';
-                spans[2].style.transform = 'rotate(-45deg) translate(7px, -6px)';
-            } else {
-                spans[0].style.transform = 'none';
-                spans[1].style.opacity = '1';
-                spans[2].style.transform = 'none';
-            }
-        });
+</div>
 
-        // 点击导航链接后关闭菜单
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-                const spans = menuToggle.querySelectorAll('span');
-                spans[0].style.transform = 'none';
-                spans[1].style.opacity = '1';
-                spans[2].style.transform = 'none';
-            });
-        });
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 
-        // 滚动时导航栏效果
-        let lastScroll = 0;
-        window.addEventListener('scroll', () => {
-            const navbar = document.querySelector('.navbar');
-            const currentScroll = window.pageYOffset;
-            
-            if (currentScroll > 100) {
-                navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.3)';
-            } else {
-                navbar.style.boxShadow = '0 4px 16px rgba(0, 0, 0, 0.15)';
-            }
-            
-            lastScroll = currentScroll;
-        });
-    </script>
+<script>
+// ==================== 星空背景 ====================
+(function initStars() {
+  const canvas = document.getElementById('starsCanvas');
+  const ctx = canvas.getContext('2d');
+  let stars = [];
+  let w, h;
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+
+  function createStars(count = 120) {
+    stars = [];
+    for (let i = 0; i < count; i++) {
+      stars.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.8 + 0.3,
+        alpha: Math.random() * 0.7 + 0.3,
+        twinkleSpeed: Math.random() * 0.02 + 0.005,
+        twinkleOffset: Math.random() * Math.PI * 2
+      });
+    }
+  }
+
+  function draw(timestamp) {
+    ctx.clearRect(0, 0, w, h);
+    stars.forEach(s => {
+      const flicker = Math.sin(timestamp * s.twinkleSpeed + s.twinkleOffset) * 0.3 + 0.7;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 220, 240, ${s.alpha * flicker})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+
+  resize();
+  createStars();
+  requestAnimationFrame(draw);
+  window.addEventListener('resize', () => { resize(); createStars(); });
+})();
+
+// 页面加载动画
+window.addEventListener('DOMContentLoaded', () => {
+  gsap.fromTo('.about-hero h1', { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 1.2, ease: 'power3.out' });
+  gsap.fromTo('.about-hero p', { opacity: 0 }, { opacity: 1, duration: 1, delay: 0.3, ease: 'power2.out' });
+});
+</script>
+
 </body>
 </html>
